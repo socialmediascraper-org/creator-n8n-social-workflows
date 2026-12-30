@@ -1,0 +1,108 @@
+{
+  "name": "Daily Competitor TikTok & Meta Ad Library Tracker (Social Media Scraper)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days"
+            }
+          ]
+        }
+      },
+      "id": "cron-1",
+      "name": "Every Morning 9AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.socialmediascraper.org/v1/facebook/adlibrary_search_ads",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "ai video generator"
+            },
+            {
+              "name": "country",
+              "value": "US"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SMS_API_KEY}}"
+            }
+          ]
+        }
+      },
+      "id": "meta-ads",
+      "name": "Fetch Meta Ad Library Ads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.socialmediascraper.org/v1/tiktok/get_trending_feed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "region",
+              "value": "US"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SMS_API_KEY}}"
+            }
+          ]
+        }
+      },
+      "id": "tt-trend",
+      "name": "Fetch TikTok Trending Feed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        380
+      ]
+    }
+  ],
+  "connections": {
+    "Every Morning 9AM": {
+      "main": [
+        [
+          {
+            "node": "Fetch Meta Ad Library Ads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch TikTok Trending Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
